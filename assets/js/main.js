@@ -121,7 +121,6 @@
     ok = setErr(form, "name", /^[A-Za-zÀ-ɏ .'-]{2,80}$/.test(name) ? "" : "Please enter your name.") && ok;
     ok = setErr(form, "phone", validPhone(f.cc.value, phone) ? "" : "Please enter a valid mobile number.") && ok;
     ok = setErr(form, "email", !email || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) ? "" : "Please check the email address.") && ok;
-    ok = setErr(form, "consent", f.consent.checked ? "" : "Please tick the box so we can contact you.") && ok;
     return ok ? { name: name, phone: f.cc.value + phone, email: email } : null;
   }
   function status(form, msg, cls) {
