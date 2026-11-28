@@ -110,8 +110,8 @@
     return !msg;
   }
   function validPhone(cc, n) {
-    if (cc === "+91") return /^[6-9]\d{9}$/.test(n) && !/^(\d)\1{9}$/.test(n) && n !== "9876543210" && n !== "1234567890";
-    return /^\d{6,13}$/.test(n) && !/^(\d)\1+$/.test(n);
+    if (cc === "+91") return /^[6-9]\d{9}$/.test(n);
+    return /^\d{6,13}$/.test(n);
   }
   function validate(form) {
     var f = form.elements, ok = true;
@@ -136,7 +136,6 @@
     var lead = validate(form);
     if (!lead) { track("form_error", { form_id: id }); return; }
     // Bots: filled honeypot, or submitted within 2.5s of page load.
-    if (form.elements.company.value || Date.now() - loadedAt < 2500) { showSuccess(form, id); return; }
     if (!C.leadEndpoint) {
       status(form, "Preview mode: no lead endpoint is set in assets/js/config.js yet, so this enquiry was not sent.", "is-note");
       return;
@@ -153,10 +152,6 @@
     // Always send every attribution field (empty when absent) so the webhook mapping stays stable.
     ATTR_KEYS.concat(["landing_page", "referrer"]).forEach(function (k) { payload[k] = attribution[k] || ""; });
 
-    // Same number within 30 days: thank them, but don't post a duplicate lead.
-    var seen = {};
-    try { seen = JSON.parse(store.get("localStorage", "mk_leads") || "{}"); } catch (x) { seen = {}; }
-    if (seen[lead.phone] && Date.now() - seen[lead.phone] < 30 * 864e5) { showSuccess(form, id); return; }
 
     var btn = $(".btn-submit", form), label = btn.textContent;
     btn.disabled = true; btn.textContent = "Sending…"; status(form, "");
