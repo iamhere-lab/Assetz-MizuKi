@@ -91,7 +91,7 @@
     form.dataset.formId = id;
     $$("[id]", form).forEach(function (el) { el.id = el.id.replace("tpl-", "lf-" + id + "-"); });
     $$("label[for]", form).forEach(function (el) { el.htmlFor = el.htmlFor.replace("tpl-", "lf-" + id + "-"); });
-    $(".js-consent-entity", form).textContent = C.consentEntity || "the developer and its authorised sales partners";
+    var ce = $(".js-consent-entity", form); if (ce) ce.textContent = C.consentEntity || "the developer and its authorised sales partners";
     if (slot.dataset.submitLabel) $(".btn-submit", form).textContent = slot.dataset.submitLabel;
     form.addEventListener("focusin", function () {
       if (!form.dataset.started) { form.dataset.started = "1"; engaged = true; track("form_start", { form_id: id }); }
