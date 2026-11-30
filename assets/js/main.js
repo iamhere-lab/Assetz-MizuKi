@@ -214,8 +214,8 @@
 
   /* ---------- Enquiry popup ---------- */
   var INTENTS = {
-    price: { tag: "All-Inclusive Price · Starting ₹4.25 Cr*", title: "Unlock price & floor plans", lede: "Tell us where to send them. A Mizu & Ki sales expert will call you back with the details.", btn: "Get Price Sheet & Floor Plans" },
-    cost_sheet: { tag: "All-Inclusive Price · No Hidden Charges", title: "Get the detailed cost sheet", lede: "Share your details and we'll send the complete cost break-up for this villament.", btn: "Get Cost Sheet" },
+    price: { tag: "Starting ₹4.25 Cr* onwards", title: "Unlock price & floor plans", lede: "Tell us where to send them. A Mizu & Ki sales expert will call you back with the details.", btn: "Get Price Sheet & Floor Plans" },
+    cost_sheet: { tag: "Detailed Cost Break-up", title: "Get the detailed cost sheet", lede: "Share your details and we'll send the complete cost break-up for this villament.", btn: "Get Cost Sheet" },
     floor_plan: { tag: "Unit Plans · Room-Wise Dimensions", title: "Download floor plans", lede: "Share your details to unlock the floor plans. A sales expert will walk you through them.", btn: "Unlock Floor Plans" },
     brochure: { tag: "Brochure · Price Sheet", title: "Download the brochure", lede: "Tell us where to send it. You'll also get the latest price sheet.", btn: "Get Brochure & Price Sheet" },
     site_visit: { tag: "Private Site Visit", title: "Book a private site visit", lede: "Pick up the price sheet and choose a slot that suits you. Our team will confirm on call.", btn: "Get Price Sheet & Site Visit" }
