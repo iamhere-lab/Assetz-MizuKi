@@ -113,6 +113,13 @@
     if (cc === "+91") return /^[6-9]\d{9}$/.test(n);
     return /^\d{6,13}$/.test(n);
   }
+  function consentOk(form) {
+    var cb = form.querySelector('input[name="consent"]'), ce = form.querySelector(".consent-err");
+    var ok = !cb || cb.checked;
+    if (ce) ce.textContent = ok ? "" : "Please tick the box to agree to be contacted.";
+    if (cb) cb.setAttribute("aria-invalid", ok ? "false" : "true");
+    return ok;
+  }
   function validate(form) {
     var f = form.elements, ok = true;
     var name = f.name.value.trim();
@@ -121,6 +128,7 @@
     ok = setErr(form, "name", /^[A-Za-zÀ-ɏ .'-]{2,80}$/.test(name) ? "" : "Please enter your name.") && ok;
     ok = setErr(form, "phone", validPhone(f.cc.value, phone) ? "" : "Please enter a valid mobile number.") && ok;
     ok = setErr(form, "email", !email || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) ? "" : "Please check the email address.") && ok;
+    ok = consentOk(form) && ok;
     return ok ? { name: name, phone: f.cc.value + phone, email: email } : null;
   }
   function status(form, msg, cls) {
